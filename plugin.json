@@ -2,9 +2,29 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "content-hook-universal",
   "version": "1.0.0",
-  "description": "A source-grounded hook strategy skill and local MCP toolkit for short-form and long-form content creators.",
-  "author": {"name": "Protex"},
-  "keywords": ["content", "hooks", "video", "creator", "shorts", "reels", "tiktok", "youtube", "scriptwriting", "retention"],
+  "description": "A portable, source-grounded AI agent skill and local MCP toolkit for generating, reviewing, and adapting video hooks and script openings.",
+  "author": {
+    "name": "Protex"
+  },
+  "keywords": [
+    "content",
+    "hooks",
+    "video",
+    "creator",
+    "shorts",
+    "reels",
+    "tiktok",
+    "youtube",
+    "scriptwriting",
+    "retention",
+    "ai-agent-skill",
+    "mcp-server",
+    "video-hooks",
+    "hook-analysis",
+    "content-strategy",
+    "creator-tools",
+    "audience-retention"
+  ],
   "extensions": {
     "com.openai": {
       "interface": {
@@ -13,7 +33,9 @@
         "longDescription": "Build and audit video hooks using the uploaded source transcript's three-step curiosity-loop formula and five supporting tactics. Includes a reusable skill and six local MCP tools.",
         "developerName": "Protex",
         "category": "Writing",
-        "capabilities": ["Interactive"],
+        "capabilities": [
+          "Interactive"
+        ],
         "defaultPrompt": [
           "Create 5 distinct video hooks for my topic using the Context Lean-In, Scroll-Stop Interjection, and Contrarian Snapback framework.",
           "Audit this opening and show exactly how to improve its clarity, curiosity, visual hook, and speed to value.",
