@@ -4,8 +4,7 @@ on:
   push:
     branches: [main]
     paths:
-      - ".bootstrap/package.zip.b64"
-      - ".github/workflows/bootstrap.yml"
+      - ".bootstrap/trigger.txt"
 
 permissions:
   contents: write
@@ -22,11 +21,7 @@ jobs:
         run: |
           set -euo pipefail
 
-          if ! gh api "/repos/$REPOSITORY/contents/.bootstrap/package.zip.b64" --jq '.content' | tr -d '\n' | base64 --decode > /tmp/package.zip; then
-            echo "Bootstrap archive is not available; nothing to import."
-            exit 0
-          fi
-
+          gh api "/repos/$REPOSITORY/contents/.bootstrap/package.zip.b64" --jq '.content' | tr -d '\n' | base64 --decode > /tmp/package.zip
           unzip -t /tmp/package.zip
           mkdir -p /tmp/package
           unzip -q /tmp/package.zip -d /tmp/package
@@ -43,12 +38,13 @@ jobs:
             gh api --method PUT "/repos/$REPOSITORY/contents/$RELATIVE"               -f message="Add project file: $RELATIVE"               -f content="$ENCODED"               -f branch=main >/dev/null
           done
 
-          echo "All source files uploaded through GitHub Contents API."
-
           BOOTSTRAP_SHA="$(gh api "/repos/$REPOSITORY/contents/.bootstrap/package.zip.b64" --jq '.sha')"
           gh api --method DELETE "/repos/$REPOSITORY/contents/.bootstrap/package.zip.b64"             -f message="Remove temporary bootstrap archive"             -f sha="$BOOTSTRAP_SHA"             -f branch=main >/dev/null
 
           WORKFLOW_SHA="$(gh api "/repos/$REPOSITORY/contents/.github/workflows/bootstrap.yml" --jq '.sha')"
           gh api --method DELETE "/repos/$REPOSITORY/contents/.github/workflows/bootstrap.yml"             -f message="Remove one-time bootstrap workflow"             -f sha="$WORKFLOW_SHA"             -f branch=main >/dev/null
 
-          echo "Temporary bootstrap files removed."
+          TRIGGER_SHA="$(gh api "/repos/$REPOSITORY/contents/.bootstrap/trigger.txt" --jq '.sha')"
+          gh api --method DELETE "/repos/$REPOSITORY/contents/.bootstrap/trigger.txt"             -f message="Remove temporary import trigger"             -f sha="$TRIGGER_SHA"             -f branch=main >/dev/null
+
+          echo "Source package imported successfully."
