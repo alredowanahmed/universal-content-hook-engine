@@ -20,6 +20,17 @@
 
 The reusable Markdown skill contains the source-derived method. The MCP server exposes six structured helper tools. An AI agent supplies the language-model reasoning; this project is not a hosted text-generation API, social-media publisher, or analytics service.
 
+## About
+
+Universal Content Hook Engine is a creator-focused writing toolkit that packages a repeatable hook-development method into two reusable pieces:
+
+- **Agent Skill:** portable Markdown instructions that compatible AI agents can load and follow.
+- **Local MCP server:** six structured tools that expose hook generation, review, visual ideation, script planning, platform adaptation, and retention-audit helpers.
+
+It is intended for creators, video editors, content strategists, and developers working on YouTube, Shorts, TikTok, Instagram Reels, and other video formats. The skill is designed to support the creative process—not replace editorial judgement, audience research, or real-world testing.
+
+The underlying three-step curiosity-loop method is summarized from an educational transcript supplied for this project. Supplementary implementation heuristics are kept distinct from transcript-derived principles. The project does not claim ownership of the source material or promise a particular performance outcome.
+
 ## Features
 
 | Capability | What it does |
@@ -99,7 +110,7 @@ The Markdown skill is portable and includes integration notes for Hermes, Claude
 
 ## Search and discovery
 
-The project website includes descriptive page metadata, canonical URL, social-sharing metadata, SoftwareApplication and FAQ structured data, `robots.txt`, and an XML sitemap. These help search engines understand and discover the project but do not guarantee indexing or search positions.
+The project website includes a descriptive title and meta description, canonical URL, Open Graph and Twitter metadata, SoftwareApplication, Organization, WebSite and FAQ structured data, `robots.txt`, and an XML sitemap. These provide search engines and link previews with clearer context; they do not guarantee indexing, rankings, traffic, or rich-result display.
 
 ## Author
 
