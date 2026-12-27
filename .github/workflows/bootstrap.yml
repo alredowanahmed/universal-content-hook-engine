@@ -12,7 +12,6 @@ permissions:
 
 jobs:
   extract-and-commit:
-    if: hashFiles('.bootstrap/package.zip.b64') != ''
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -20,7 +19,18 @@ jobs:
         with:
           persist-credentials: true
 
+      - name: Check for bootstrap archive
+        id: archive
+        shell: bash
+        run: |
+          if [[ -f ".bootstrap/package.zip.b64" ]]; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Verify and extract source package
+        if: steps.archive.outputs.exists == 'true'
         shell: bash
         run: |
           set -euo pipefail
@@ -34,6 +44,7 @@ jobs:
           rm -rf .bootstrap
 
       - name: Commit source files
+        if: steps.archive.outputs.exists == 'true'
         shell: bash
         run: |
           set -euo pipefail
