@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Local MCP server for the Universal Content Hook Engine: generate, analyze, and improve video hooks.",
+  "description": "Portable AI agent skill and local MCP toolkit for generating, analyzing, adapting, and improving video hooks.",
   "scripts": {
     "start": "node server/index.js"
   },
@@ -18,5 +18,22 @@
   "homepage": "https://alredowanahmed.github.io/universal-content-hook-engine/",
   "bugs": {
     "url": "https://github.com/alredowanahmed/universal-content-hook-engine/issues"
-  }
+  },
+  "author": "Protex",
+  "keywords": [
+    "ai-video-hook-generator",
+    "video-hook-analyzer",
+    "youtube-hooks",
+    "youtube-shorts",
+    "tiktok-hooks",
+    "instagram-reels",
+    "ai-agent-skill",
+    "agent-skills",
+    "model-context-protocol",
+    "mcp-server",
+    "content-creation",
+    "scriptwriting",
+    "audience-retention",
+    "creator-tools"
+  ]
 }
