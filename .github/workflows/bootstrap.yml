@@ -1,0 +1,44 @@
+name: Bootstrap Universal Content Hook Engine
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".bootstrap/package.zip.b64"
+      - ".github/workflows/bootstrap.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  extract-and-commit:
+    if: hashFiles('.bootstrap/package.zip.b64') != ''
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+
+      - name: Verify and extract source package
+        shell: bash
+        run: |
+          set -euo pipefail
+          base64 --decode .bootstrap/package.zip.b64 > /tmp/universal-content-hook-engine.zip
+          unzip -t /tmp/universal-content-hook-engine.zip
+          mkdir -p /tmp/uch-package
+          unzip -q /tmp/universal-content-hook-engine.zip -d /tmp/uch-package
+          test -f /tmp/uch-package/content-hook-universal/package.json
+          test -f /tmp/uch-package/content-hook-universal/server/index.js
+          cp -a /tmp/uch-package/content-hook-universal/. .
+          rm -rf .bootstrap
+
+      - name: Commit source files
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Add Universal Content Hook Engine source package"
+          git push
