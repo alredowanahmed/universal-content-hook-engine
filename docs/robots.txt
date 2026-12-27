@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://alredowanahmed.github.io/universal-content-hook-engine/sitemap.xml
